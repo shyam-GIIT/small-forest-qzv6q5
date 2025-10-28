@@ -1,0 +1,1162 @@
+/* === Enhanced styles.css === */
+
+/* Reset and base styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Overall container with comic-style gradient background */
+.min-h-screen {
+  min-height: 100vh;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(255, 107, 107, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(78, 205, 196, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(255, 195, 113, 0.25) 0%, transparent 40%),
+    linear-gradient(135deg, #f6f9fc 0%, #e9f2f9 100%);
+  background-size: 100% 100%;
+  animation: subtleShift 15s ease-in-out infinite;
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+@keyframes subtleShift {
+  0%, 100% {
+    filter: hue-rotate(0deg) brightness(1);
+  }
+  50% {
+    filter: hue-rotate(10deg) brightness(1.05);
+  }
+}
+
+@keyframes subtleShift {
+  0%, 100% {
+    filter: hue-rotate(0deg) brightness(1);
+  }
+  50% {
+    filter: hue-rotate(10deg) brightness(1.05);
+  }
+}
+
+/* Comic-style decorative elements - dots pattern */
+.min-h-screen::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(circle, rgba(100, 150, 200, 0.08) 2px, transparent 2px);
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 20px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.6;
+}
+
+/* Comic-style floating shapes */
+.min-h-screen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20,50 Q30,30 40,50 T60,50' stroke='rgba(255,107,107,0.15)' stroke-width='3' fill='none'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='50' cy='50' r='20' fill='rgba(78,205,196,0.1)'/%3E%3C/svg%3E");
+  background-size: 150px 150px, 200px 200px;
+  background-position: 0 0, 100px 100px;
+  pointer-events: none;
+  z-index: 0;
+  animation: shapeFloat 40s linear infinite;
+  opacity: 0.5;
+}
+
+@keyframes shapeFloat {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(-100px, -100px);
+  }
+}
+
+/* Multiple layers of floating books with different speeds */
+.min-h-screen::before {
+  content: '📚 📖 📕 📗 📘 📙 ✨ 🌟 💫 ⭐ 🎨 🖊️ ✏️ 📝 📚 📖 📕 📗 📘 📙 ✨ 🌟 💫 ⭐';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  font-size: 2rem;
+  opacity: 0.08;
+  word-spacing: 100px;
+  line-height: 180px;
+  animation: floatingBooksLayer1 50s linear infinite;
+  pointer-events: none;
+  white-space: pre-wrap;
+  overflow: hidden;
+  transform-origin: center;
+}
+
+@keyframes floatingBooksLayer1 {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+  }
+  100% {
+    transform: translateY(-50%) translateX(-30%) rotate(360deg);
+  }
+}
+
+/* Second layer of floating emojis */
+.min-h-screen::after {
+  content: '🔖 📚 ⭐ 💡 🎯 📖 🌈 ✨ 🎪 🎭 🔖 📚 ⭐ 💡 🎯 📖 🌈';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 200%;
+  height: 200%;
+  font-size: 2.5rem;
+  opacity: 0.06;
+  word-spacing: 120px;
+  line-height: 200px;
+  animation: floatingBooksLayer2 60s linear infinite reverse;
+  pointer-events: none;
+  white-space: pre-wrap;
+  overflow: hidden;
+}
+
+@keyframes floatingBooksLayer2 {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translateY(-25%) translateX(20%) rotate(180deg) scale(1.2);
+  }
+  100% {
+    transform: translateY(-50%) translateX(0) rotate(360deg) scale(1);
+  }
+}
+
+.bg-gray-100 {
+  background-color: transparent;
+}
+
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.p-6 {
+  padding: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* 3D floating bubble elements - comic book style */
+.p-6::before,
+.p-6::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  z-index: -1;
+  box-shadow: 
+    inset -10px -10px 30px rgba(255, 255, 255, 0.5),
+    inset 10px 10px 30px rgba(0, 0, 0, 0.05),
+    0 20px 50px rgba(0, 0, 0, 0.1);
+}
+
+.p-6::before {
+  width: 400px;
+  height: 400px;
+  background: linear-gradient(135deg, 
+    rgba(255, 150, 150, 0.25) 0%,
+    rgba(255, 200, 180, 0.2) 50%,
+    rgba(255, 220, 200, 0.15) 100%);
+  top: -100px;
+  right: -100px;
+  animation: bubble3D_1 20s ease-in-out infinite;
+  filter: blur(40px);
+}
+
+.p-6::after {
+  width: 350px;
+  height: 350px;
+  background: linear-gradient(135deg, 
+    rgba(120, 200, 255, 0.25) 0%,
+    rgba(150, 220, 255, 0.2) 50%,
+    rgba(180, 230, 255, 0.15) 100%);
+  bottom: -80px;
+  left: -80px;
+  animation: bubble3D_2 18s ease-in-out infinite;
+  filter: blur(40px);
+}
+
+@keyframes bubble3D_1 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.6;
+  }
+  25% {
+    transform: translate(-60px, 40px) scale(1.15);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate(-80px, -30px) scale(0.95);
+    opacity: 0.5;
+  }
+  75% {
+    transform: translate(30px, 50px) scale(1.08);
+    opacity: 0.65;
+  }
+}
+
+@keyframes bubble3D_2 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+    opacity: 0.6;
+  }
+  33% {
+    transform: translate(70px, -50px) scale(1.12) rotate(120deg);
+    opacity: 0.7;
+  }
+  66% {
+    transform: translate(-50px, -70px) scale(0.92) rotate(240deg);
+    opacity: 0.55;
+  }
+}
+
+/* Heading with 3D comic entrance */
+.text-3xl {
+  font-size: 3.5rem;
+  line-height: 4rem;
+  color: #2d3748;
+  font-weight: 800;
+  letter-spacing: -1px;
+  text-shadow: 
+    3px 3px 0px rgba(255, 150, 150, 0.3),
+    -2px -2px 0px rgba(150, 200, 255, 0.3),
+    0 4px 20px rgba(0, 0, 0, 0.1);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  animation: titleEntrance 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes titleEntrance {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) translateY(-80px) rotateX(-90deg);
+  }
+  60% {
+    transform: scale(1.1) translateY(10px) rotateX(10deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0) rotateX(0deg);
+  }
+}
+
+.text-3xl::before {
+  content: '✨';
+  position: absolute;
+  left: -70px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 2.5rem;
+  animation: sparkleOrbit 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px rgba(255, 200, 100, 0.6));
+}
+
+.text-3xl::after {
+  content: '✨';
+  position: absolute;
+  right: -70px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 2.5rem;
+  animation: sparkleOrbit 4s ease-in-out infinite reverse;
+  filter: drop-shadow(0 0 10px rgba(255, 200, 100, 0.6));
+}
+
+@keyframes sparkleOrbit {
+  0%, 100% { 
+    transform: translateY(-50%) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-60%) scale(1.3);
+    opacity: 0.7;
+  }
+}
+
+.text-3xl:hover {
+  transform: scale(1.05) translateY(-3px);
+  text-shadow: 
+    4px 4px 0px rgba(255, 150, 150, 0.4),
+    -3px -3px 0px rgba(150, 200, 255, 0.4),
+    0 6px 25px rgba(0, 0, 0, 0.15);
+}
+
+.font-bold {
+  font-weight: 800;
+}
+
+.text-blue-700 {
+  color: #ffffff;
+}
+
+.mb-6 {
+  margin-bottom: 1.5rem;
+}
+
+/* Search form container with 3D comic effect */
+.flex.gap-2 {
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(250, 252, 255, 0.95) 100%);
+  backdrop-filter: blur(25px) saturate(180%);
+  border: 3px solid rgba(255, 255, 255, 0.6);
+  border-radius: 22px;
+  padding: 14px;
+  box-shadow: 
+    0 10px 40px rgba(0, 0, 0, 0.15),
+    0 5px 15px rgba(100, 150, 255, 0.1),
+    inset 0 2px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.05);
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  animation: searchEntrance 1s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.4s backwards;
+}
+
+@keyframes searchEntrance {
+  0% {
+    opacity: 0;
+    transform: scale(0.7) translateY(40px);
+  }
+  60% {
+    transform: scale(1.05) translateY(-5px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.flex.gap-2::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  background: linear-gradient(60deg, 
+    rgba(120, 180, 255, 0.6),
+    rgba(255, 150, 150, 0.6),
+    rgba(150, 220, 200, 0.6));
+  background-size: 300% 300%;
+  border-radius: 22px;
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 0.5s ease;
+  animation: borderShine 4s ease infinite;
+}
+
+@keyframes borderShine {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.flex.gap-2:hover::before,
+.flex.gap-2:focus-within::before {
+  opacity: 1;
+}
+
+.flex.gap-2:hover,
+.flex.gap-2:focus-within {
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 1) 0%,
+    rgba(248, 252, 255, 1) 100%);
+  border: 3px solid transparent;
+  box-shadow: 
+    0 15px 50px rgba(0, 0, 0, 0.2),
+    0 8px 25px rgba(100, 150, 255, 0.2),
+    inset 0 2px 0 rgba(255, 255, 255, 1),
+    -5px 0 20px rgba(255, 150, 150, 0.1),
+    5px 0 20px rgba(150, 200, 255, 0.1);
+  transform: translateY(-5px) scale(1.02);
+}%, 100% { 
+    background-position: 0% 50%;
+  }
+  25% {
+    background-position: 100% 50%;
+  }
+  50% { 
+    background-position: 100% 100%;
+  }
+  75% {
+    background-position: 0% 100%;
+  }
+}
+
+.flex.gap-2:hover::before,
+.flex.gap-2:focus-within::before {
+  opacity: 1;
+}
+
+.flex.gap-2:hover,
+.flex.gap-2:focus-within {
+  background: rgba(255, 255, 255, 0.25);
+  border: 2px solid transparent;
+  box-shadow: 
+    0 15px 50px rgba(0, 0, 0, 0.35),
+    0 0 120px rgba(255, 255, 255, 0.4),
+    inset 0 0 60px rgba(255, 255, 255, 0.2);
+  transform: translateY(-5px) scale(1.03);
+  animation: none;
+}
+
+.gap-2 {
+  gap: 0.75rem;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.max-w-md {
+  max-width: 28rem;
+}
+
+/* Enhanced input field */
+.border {
+  border-width: 2px;
+}
+
+.border-gray-300 {
+  border-color: transparent;
+}
+
+.rounded-xl,
+.rounded-lg {
+  border-radius: 15px;
+}
+
+.px-4 {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.py-2 {
+  padding-top: 0.875rem;
+  padding-bottom: 0.875rem;
+}
+
+input[type="text"] {
+  background: rgba(255, 255, 255, 0.95);
+  color: #1a202c;
+  font-size: 1.05rem;
+  font-weight: 500;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.08);
+  min-width: 320px;
+  border: 2px solid transparent;
+}
+
+input[type="text"]:hover {
+  background: rgba(255, 255, 255, 1);
+  transform: translateX(4px);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+input[type="text"]:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 1);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 
+    0 0 0 4px rgba(255, 255, 255, 0.3),
+    0 8px 30px rgba(0, 0, 0, 0.2),
+    inset 0 2px 10px rgba(0, 0, 0, 0.05);
+  transform: translateY(-3px) scale(1.01);
+}
+
+input[type="text"]::placeholder {
+  color: #a0aec0;
+  font-style: italic;
+}
+
+.focus\:outline-none:focus {
+  outline: none;
+}
+
+.focus\:ring-2:focus {
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.3);
+}
+
+.focus\:ring-blue-400:focus,
+.focus\:ring-blue-500:focus {
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.3);
+}
+
+/* Button with 3D comic style */
+button {
+  background: linear-gradient(135deg, 
+    rgba(120, 180, 255, 0.95) 0%, 
+    rgba(100, 150, 255, 0.95) 100%);
+  color: white;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 
+    0 6px 20px rgba(100, 150, 255, 0.3),
+    0 3px 8px rgba(0, 0, 0, 0.2),
+    inset 0 2px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+  position: relative;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  transform: translate(-50%, -50%);
+  transition: width 0.5s ease, height 0.5s ease;
+}
+
+button::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, 
+    transparent 30%, 
+    rgba(255, 255, 255, 0.3) 50%, 
+    transparent 70%);
+  animation: buttonShine 3s infinite;
+  border-radius: 15px;
+}
+
+@keyframes buttonShine {
+  0% { transform: translateX(-100%) rotate(0deg); }
+  100% { transform: translateX(200%) rotate(0deg); }
+}
+
+button:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 
+    0 12px 35px rgba(100, 150, 255, 0.4),
+    0 6px 15px rgba(0, 0, 0, 0.25),
+    inset 0 3px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.2),
+    -5px 0 15px rgba(255, 150, 150, 0.2),
+    5px 0 15px rgba(150, 200, 255, 0.2);
+  background: linear-gradient(135deg, 
+    rgba(140, 200, 255, 0.98) 0%, 
+    rgba(120, 170, 255, 0.98) 100%);
+}
+
+button:hover::before {
+  width: 400px;
+  height: 400px;
+}
+
+button:active {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.bg-blue-600,
+.bg-blue-500 {
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.9) 0%, 
+    rgba(255, 255, 255, 0.7) 100%);
+}
+
+.text-white {
+  color: #1a202c;
+  position: relative;
+  z-index: 1;
+  font-weight: 700;
+}
+
+.hover\:bg-blue-700:hover,
+.hover\:bg-blue-600:hover {
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 1) 0%, 
+    rgba(255, 255, 255, 0.85) 100%);
+}
+
+/* Loading text with wave animation */
+.text-gray-600,
+.text-gray-500 {
+  color: #ffffff;
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-shadow: 
+    0 0 30px rgba(255, 255, 255, 0.9),
+    0 2px 15px rgba(0, 0, 0, 0.5);
+  animation: loadingWave 2s ease-in-out infinite;
+}
+
+@keyframes loadingWave {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1) translateY(0) rotateZ(0deg);
+  }
+  25% {
+    transform: scale(1.05) translateY(-8px) rotateZ(2deg);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.1) translateY(-15px) rotateZ(0deg);
+  }
+  75% {
+    transform: scale(1.05) translateY(-8px) rotateZ(-2deg);
+  }
+}
+
+/* Grid for books */
+.grid {
+  display: grid;
+}
+
+.grid-cols-1 {
+  grid-template-columns: repeat(1, 1fr);
+}
+
+@media (min-width: 640px) {
+  .sm\:grid-cols-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .md\:grid-cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .lg\:grid-cols-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.gap-6 {
+  gap: 1.5rem;
+}
+
+.max-w-6xl {
+  max-width: 72rem;
+}
+
+/* Enhanced book cards with 3D comic effect */
+.bg-white {
+  background: linear-gradient(135deg, 
+              rgba(255, 255, 255, 0.98) 0%, 
+              rgba(250, 252, 255, 0.98) 100%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 3px solid rgba(255, 255, 255, 0.8);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+}
+
+/* 3D comic book shadow effect */
+.bg-white::before {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  right: 5px;
+  bottom: 5px;
+  background: linear-gradient(135deg, 
+              rgba(120, 180, 255, 0.05) 0%, 
+              rgba(255, 150, 150, 0.05) 100%);
+  border-radius: 1.3rem;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-white:hover::before {
+  opacity: 1;
+}
+
+/* Comic-style shine effect */
+.bg-white::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    120deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.5) 50%,
+    transparent 60%
+  );
+  transform: translateX(-100%) translateY(-100%) rotate(30deg);
+  transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+}
+
+.bg-white:hover::after {
+  transform: translateX(100%) translateY(100%) rotate(30deg);
+}
+
+.rounded-2xl {
+  border-radius: 1.5rem;
+}
+
+.shadow {
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.p-4 {
+  padding: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.hover\:shadow-lg:hover {
+  box-shadow: 
+    0 25px 60px rgba(0, 0, 0, 0.25),
+    0 8px 20px rgba(100, 150, 255, 0.2),
+    inset 0 2px 0 rgba(255, 255, 255, 1),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.1),
+    -8px 0 20px rgba(255, 150, 150, 0.15),
+    8px 0 20px rgba(150, 200, 255, 0.15);
+}
+
+.transition {
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.bg-white:hover {
+  transform: translateY(-20px) scale(1.05) rotateX(5deg) rotateZ(1deg);
+  background: linear-gradient(135deg, 
+              rgba(255, 255, 255, 1) 0%, 
+              rgba(245, 250, 255, 1) 100%);
+  border: 3px solid rgba(120, 180, 255, 0.4);
+}
+
+/* Book cover images with 3D comic pop effect */
+img {
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  filter: brightness(0.98) saturate(1.05) contrast(1.02);
+  position: relative;
+  z-index: 2;
+  box-shadow: 
+    0 5px 15px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.bg-white:hover img {
+  transform: translateY(-12px) scale(1.08) rotateZ(-2deg);
+  filter: brightness(1.05) saturate(1.2) contrast(1.08);
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.3),
+    0 0 30px rgba(100, 150, 255, 0.2),
+    -5px 0 15px rgba(255, 150, 150, 0.15),
+    5px 0 15px rgba(150, 200, 255, 0.15),
+    inset 0 2px 0 rgba(255, 255, 255, 0.4);
+}
+
+.w-40 {
+  width: 10rem;
+}
+
+.h-60,
+.h-56 {
+  height: 14rem;
+}
+
+.object-cover {
+  object-fit: cover;
+}
+
+.mb-3,
+.mb-4 {
+  margin-bottom: 1rem;
+}
+
+/* No cover placeholder with rainbow gradient */
+.bg-gray-200,
+.bg-gray-300 {
+  background: linear-gradient(135deg, 
+              #ffeaa7 0%, 
+              #fdcb6e 25%,
+              #e17055 50%,
+              #d63031 75%,
+              #fd79a8 100%);
+  background-size: 300% 300%;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s ease;
+  animation: placeholderFlow 6s ease-in-out infinite;
+}
+
+@keyframes placeholderFlow {
+  0%, 100% { background-position: 0% 50%; }
+  33% { background-position: 100% 0%; }
+  66% { background-position: 0% 100%; }
+}
+
+.bg-gray-200::before,
+.bg-gray-300::before {
+  content: '📖';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 4rem;
+  opacity: 0.4;
+  animation: bookSpin 8s ease-in-out infinite;
+}
+
+@keyframes bookSpin {
+  0%, 100% { 
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+  25% {
+    transform: translate(-50%, -60%) scale(1.1) rotate(10deg);
+  }
+  50% { 
+    transform: translate(-50%, -50%) scale(1.2) rotate(0deg);
+  }
+  75% {
+    transform: translate(-50%, -40%) scale(1.1) rotate(-10deg);
+  }
+}
+
+.bg-white:hover .bg-gray-200,
+.bg-white:hover .bg-gray-300 {
+  background: linear-gradient(135deg, 
+              #a29bfe 0%, 
+              #6c5ce7 25%,
+              #fd79a8 50%,
+              #fdcb6e 75%,
+              #55efc4 100%);
+  background-size: 300% 300%;
+  animation: placeholderFlowActive 4s ease-in-out infinite;
+}
+
+@keyframes placeholderFlowActive {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Center text placeholder */
+.justify-center {
+  justify-content: center;
+}
+
+/* Book text */
+.font-semibold {
+  font-weight: 700;
+  color: #1a202c;
+  transition: all 0.4s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.text-lg {
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.text-sm {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.text-xs {
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* Color variations */
+.text-gray-600 {
+  color: #4a5568;
+  transition: all 0.4s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.text-gray-500 {
+  color: #718096;
+  transition: all 0.4s ease;
+  position: relative;
+  z-index: 2;
+}
+
+/* Hover effects for text */
+.bg-white:hover .font-semibold {
+  color: #2d3748;
+  transform: translateY(-2px) scale(1.02);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+
+.bg-white:hover .text-gray-600 {
+  color: #2d3748;
+}
+
+.bg-white:hover .text-gray-500 {
+  color: #4a5568;
+}
+
+/* Margin utilities */
+.mt-4 {
+  margin-top: 1rem;
+}
+
+.mt-1 {
+  margin-top: 0.4rem;
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Minimal clean scrollbar that matches the interface */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 5px;
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .text-3xl {
+    font-size: 2.2rem;
+    line-height: 2.8rem;
+  }
+  
+  .text-3xl::before,
+  .text-3xl::after {
+    left: -40px;
+    right: -40px;
+    font-size: 1.5rem;
+  }
+  
+  input[type="text"] {
+    min-width: 100%;
+    font-size: 0.95rem;
+  }
+  
+  .flex.gap-2 {
+    flex-direction: column;
+    padding: 10px;
+  }
+  
+  button {
+    width: 100%;
+    padding: 0.875rem 1.5rem;
+  }
+  
+  .p-6 {
+    padding: 1rem;
+  }
+  
+  .gap-6 {
+    gap: 1rem;
+  }
+  
+  .bg-white {
+    padding: 1rem;
+  }
+  
+  .w-40 {
+    width: 8rem;
+  }
+  
+  .h-60,
+  .h-56 {
+    height: 11rem;
+  }
+  
+  /* Reduce bubble sizes on mobile */
+  .p-6::before {
+    width: 400px;
+    height: 400px;
+    top: -150px;
+    right: -150px;
+  }
+  
+  .p-6::after {
+    width: 350px;
+    height: 350px;
+    bottom: -100px;
+    left: -100px;
+  }
+  
+  .min-h-screen::before {
+    width: 300px;
+    height: 300px;
+  }
+  
+  .min-h-screen::after {
+    width: 250px;
+    height: 250px;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 768px) {
+  .text-3xl {
+    font-size: 2.5rem;
+    line-height: 3rem;
+  }
+  
+  input[type="text"] {
+    min-width: 280px;
+  }
+  
+  .p-6 {
+    padding: 1.25rem;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .text-3xl {
+    font-size: 3rem;
+  }
+  
+  input[type="text"] {
+    min-width: 300px;
+  }
+}
+
+/* Large screens - enhance effects */
+@media (min-width: 1440px) {
+  .text-3xl {
+    font-size: 4rem;
+    line-height: 4.5rem;
+  }
+  
+  .p-6::before {
+    width: 700px;
+    height: 700px;
+  }
+  
+  .p-6::after {
+    width: 600px;
+    height: 600px;
+  }
+  
+  .min-h-screen::before {
+    width: 500px;
+    height: 500px;
+  }
+  
+  .min-h-screen::after {
+    width: 450px;
+    height: 450px;
+  }
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print styles */
+@media print {
+  .min-h-screen::before,
+  .min-h-screen::after,
+  .p-6::before,
+  .p-6::after {
+    display: none;
+  }
+  
+  .min-h-screen {
+    background: white;
+  }
+}
+
+/* Staggered card entrance with comic bounce */
+.bg-white {
+  animation: cardComicBounce 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) backwards;
+}
+
+.bg-white:nth-child(1) { animation-delay: 0.1s; }
+.bg-white:nth-child(2) { animation-delay: 0.15s; }
+.bg-white:nth-child(3) { animation-delay: 0.2s; }
+.bg-white:nth-child(4) { animation-delay: 0.25s; }
+.bg-white:nth-child(5) { animation-delay: 0.3s; }
+.bg-white:nth-child(6) { animation-delay: 0.35s; }
+.bg-white:nth-child(7) { animation-delay: 0.4s; }
+.bg-white:nth-child(8) { animation-delay: 0.45s; }
+.bg-white:nth-child(n+9) { animation-delay: 0.5s; }
+
+@keyframes cardComicBounce {
+  0% {
+    opacity: 0;
+    transform: translateY(60px) scale(0.8) rotateX(-20deg);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translateY(-15px) scale(1.08) rotateX(10deg);
+  }
+  75% {
+    transform: translateY(5px) scale(0.98) rotateX(-5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotateX(0deg);
+  }
+}
